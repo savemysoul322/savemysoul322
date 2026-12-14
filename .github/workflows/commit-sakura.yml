@@ -1,0 +1,41 @@
+name: Commit Sakura
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 3 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: commit-sakura
+  cancel-in-progress: false
+
+jobs:
+  animate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Pillow
+        run: |
+          python3 -m venv "$RUNNER_TEMP/sakura-venv"
+          "$RUNNER_TEMP/sakura-venv/bin/python" -m pip install Pillow==12.3.0
+      - name: Generate animation
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          "$RUNNER_TEMP/sakura-venv/bin/python" scripts/commit_sakura.py
+      - name: Update profile image
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/commit-sakura.gif
+          if git diff --cached --quiet; then
+            echo 'Animation already up to date.'
+          else
+            git commit -m 'Update Commit Sakura animation'
+            git push origin HEAD:main
+          fi
