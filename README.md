@@ -12,13 +12,18 @@
 
 </div>
 
+<div align="center">
+
+![Commit Sakura — GitHub contribution calendar](assets/commit-sakura.gif)
+
+</div>
+
 ## About me
 
 Hi! I'm Vladislav, an aspiring developer exploring Python, Java and C++.
 I enjoy turning ideas into practical tools, learning through real projects and improving them step by step.
 
 ## Featured project
-
 ### [ASCII Studio](https://github.com/savemysoul322/ASCII-Studio)
 
 A free, open-source tool for converting images, videos and GIF animations into ASCII art.
@@ -33,10 +38,8 @@ A free, open-source tool for converting images, videos and GIF animations into A
 - Animated GIF export and video processing up to 60 FPS
 - YouTube video import for permitted content
 - Web, desktop and mobile-oriented development
-
 [![Repository](https://img.shields.io/badge/View_project-ASCII_Studio-238636?style=flat-square&logo=github&logoColor=white)](https://github.com/savemysoul322/ASCII-Studio)
 [![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square)](https://github.com/savemysoul322/ASCII-Studio/blob/main/LICENSE)
-
 ## Currently exploring
 
 - Programming fundamentals: Python, Java and C++
